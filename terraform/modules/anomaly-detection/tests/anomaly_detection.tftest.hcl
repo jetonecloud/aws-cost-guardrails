@@ -153,7 +153,9 @@ run "linked_account_monitor_rejects_more_than_ten_accounts" {
   command = plan
 
   variables {
-    linked_account_monitors = { too_many = [for i in range(11) : format("%012d", i + 1)] }
+    linked_account_monitors = {
+      too_many = ["000000000001", "000000000002", "000000000003", "000000000004", "000000000005", "000000000006", "000000000007", "000000000008", "000000000009", "000000000010", "000000000011"]
+    }
   }
 
   expect_failures = [var.linked_account_monitors]

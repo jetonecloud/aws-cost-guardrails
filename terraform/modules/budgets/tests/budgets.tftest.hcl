@@ -153,7 +153,19 @@ run "eleven_emails_is_rejected" {
   command = plan
 
   variables {
-    email_addresses = [for i in range(11) : "person${i}@example.com"]
+    email_addresses = [
+      "person0@example.com",
+      "person1@example.com",
+      "person2@example.com",
+      "person3@example.com",
+      "person4@example.com",
+      "person5@example.com",
+      "person6@example.com",
+      "person7@example.com",
+      "person8@example.com",
+      "person9@example.com",
+      "person10@example.com",
+    ]
   }
 
   expect_failures = [var.email_addresses]
