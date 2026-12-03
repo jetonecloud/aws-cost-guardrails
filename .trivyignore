@@ -1,0 +1,6 @@
+# Trivy misconfiguration findings that are deliberate in this repo.
+# Each entry must state why. An unexplained entry is not acceptable --
+# see CONTRIBUTING.md.
+#
+# Empty on purpose: the HIGH and CRITICAL scan is clean without any
+# suppression. Keep it that way, or explain the entry you add.

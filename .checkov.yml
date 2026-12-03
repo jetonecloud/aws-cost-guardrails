@@ -1,0 +1,18 @@
+---
+# Checkov configuration.
+#
+# Every skip below carries its reason. A skip without a reason is not
+# acceptable in this repo -- see CONTRIBUTING.md.
+quiet: true
+compact: true
+framework:
+  - terraform
+
+skip-check:
+  # KMS key policies attach to exactly one key, and "*" inside them means
+  # "this key". A key policy cannot name its own ARN. The service
+  # statements are scoped with aws:SourceAccount, which is what AWS
+  # documents for Budgets and Cost Anomaly Detection on encrypted topics.
+  - CKV_AWS_109 # IAM policies should not allow permissions without constraints
+  - CKV_AWS_111 # IAM policies should not allow write access without constraints
+  - CKV_AWS_356 # IAM policy documents should not allow "*" as a resource
