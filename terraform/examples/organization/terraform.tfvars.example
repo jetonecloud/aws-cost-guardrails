@@ -1,0 +1,34 @@
+# Copy to terraform.tfvars and edit. terraform.tfvars is git-ignored.
+# Run in the management (payer) account.
+
+organization_monthly_limit_usd = 5000
+alert_emails                   = ["founders@example.com", "billing@example.com"]
+
+exclude_credits = true
+
+account_budgets = {
+  prod    = { account_id = "222222222222", monthly_limit_usd = 3000 }
+  staging = { account_id = "333333333333", monthly_limit_usd = 800 }
+  sandbox = { account_id = "444444444444", monthly_limit_usd = 300 }
+}
+
+anomaly_threshold_usd = 100
+
+# Judge the sandbox on its own, so experiments there do not hide or
+# trigger anomalies elsewhere.
+account_anomaly_monitors = {
+  sandbox = ["444444444444"]
+}
+
+required_tags = {
+  environment   = { allowed_values = ["prod", "staging", "dev", "sandbox"], enforced_for = ["ec2:instance", "ec2:volume", "rds:db"] }
+  owner         = {}
+  "cost-center" = { require_on_create = false }
+}
+
+# Turn the require-tags SCP on for one OU first.
+# require_tags_scp_target_ids        = ["ou-abcd-11111111"]
+# require_tags_exempt_principal_arns = ["arn:aws:iam::*:role/break-glass"]
+
+# Second apply, a day after resources carry these tags:
+# cost_allocation_tag_keys = ["environment", "owner", "cost-center"]

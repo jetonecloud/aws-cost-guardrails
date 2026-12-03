@@ -1,0 +1,18 @@
+# Copy to terraform.tfvars and edit. terraform.tfvars is git-ignored.
+
+monthly_limit_usd = 1500
+alert_emails      = ["founders@example.com"]
+
+# Keep true while you are on AWS credits, or the budget reads $0.
+exclude_credits = true
+
+service_budgets = {
+  ec2 = { service = "Amazon Elastic Compute Cloud - Compute", monthly_limit_usd = 600 }
+  rds = { service = "Amazon Relational Database Service", monthly_limit_usd = 400 }
+}
+
+anomaly_threshold_usd = 100
+
+# If `aws ce get-anomaly-monitors` already lists a monitor with
+# MonitorDimension SERVICE, put its ARN here.
+# existing_anomaly_monitor_arns = ["arn:aws:ce::111111111111:anomalymonitor/00000000-0000-0000-0000-000000000000"]

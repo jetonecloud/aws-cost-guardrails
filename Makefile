@@ -12,7 +12,7 @@ help:
 	@echo "  fmt        - format terraform sources (writes)"
 	@echo "  fmt-check  - check formatting without writing"
 	@echo "  validate   - terraform validate every module and example"
-	@echo "  test       - terraform test (mocked providers; no AWS credentials)"
+	@echo "  test       - terraform test on modules and examples (mocked; no AWS credentials)"
 	@echo "  lint       - tflint + yamllint"
 	@echo "  scan       - trivy config + secret scan, checkov"
 	@echo "  docs       - regenerate module input/output tables (needs terraform-docs)"
@@ -36,7 +36,7 @@ validate:
 	done
 
 test:
-	@set -e; for d in $(TF_DIR)/modules/*/; do \
+	@set -e; for d in $(TF_DIR)/modules/*/ $(TF_DIR)/examples/*/; do \
 	  if [ -d "$$d/tests" ]; then \
 	    echo "== test $$d"; \
 	    $(TF) -chdir="$$d" init -backend=false -no-color >/dev/null; \
